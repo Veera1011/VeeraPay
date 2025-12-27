@@ -1,0 +1,40 @@
+<div class="analytics-grid">
+    <div class="analytics-card">
+        <h2>Spending Trends (Last 6 Months)</h2>
+        <canvas id="trendsChart"></canvas>
+    </div>
+
+    <div class="analytics-card">
+        <h2>Category Distribution</h2>
+        <canvas id="categoryPieChart"></canvas>
+    </div>
+</div>
+
+<div class="analytics-card">
+    <h2>Monthly Breakdown</h2>
+    <div class="month-selector">
+        <select id="monthSelect">
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
+        </select>
+        <select id="yearSelect"></select>
+    </div>
+    <div id="monthlyStats" class="stats-grid"></div>
+</div>
+
+<div class="analytics-card">
+    <h2>Top Expenses This Month</h2>
+    <div id="topExpenses" class="top-expenses-list"></div>
+</div>
+
+<script src="/js/analytics.js"></script>

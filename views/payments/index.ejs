@@ -1,0 +1,100 @@
+<div class="card" style="margin-bottom: 2rem;">
+    <h3><i class="fas fa-info-circle"></i> About Razorpay Integration</h3>
+    <p style="color: var(--text-secondary); margin-top: 1rem;">
+        VeeraPay is integrated with Razorpay (TEST MODE) for secure payment processing.
+        When you make a payment through Razorpay, it will automatically be added to your expenses
+        and categorized by our AI system.
+    </p>
+    <div style="margin-top: 1rem; padding: 1rem; background: #F1F5F9; border-radius: 12px;">
+        <strong>Test Mode:</strong> Use test card details for payments
+        <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+            <li>Card Number: 4111 1111 1111 1111</li>
+            <li>CVV: Any 3 digits</li>
+            <li>Expiry: Any future date</li>
+        </ul>
+    </div>
+</div>
+
+<div class="dashboard-header">
+    <h2><i class="fas fa-history"></i> Payment History</h2>
+    <button class="btn btn-primary" id="makePaymentBtn">
+        <i class="fas fa-plus"></i> Make Payment
+    </button>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Order ID</th>
+                    <th>Payment ID</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="paymentHistoryBody">
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem; color: #94A3B8;">
+                        <i class="fas fa-spinner fa-spin"></i> Loading payment history...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Make Payment Modal -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2><i class="fas fa-credit-card"></i> Make Payment</h2>
+        <form id="paymentForm">
+            <div class="form-group">
+                <label for="amount">
+                    <i class="fas fa-rupee-sign"></i> Amount (₹)
+                </label>
+                <input type="number" id="amount" required min="1" step="0.01" placeholder="Enter amount">
+            </div>
+
+            <div class="form-group">
+                <label for="description">
+                    <i class="fas fa-file-alt"></i> Description
+                </label>
+                <input type="text" id="description" required placeholder="What is this payment for?">
+            </div>
+
+            <div class="form-group">
+                <label for="category">
+                    <i class="fas fa-tag"></i> Category (Optional)
+                </label>
+                <select id="category">
+                    <option value="">Auto-detect with AI</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Investment">Investment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-lock"></i> Pay with Razorpay
+            </button>
+        </form>
+
+        <div style="margin-top: 1rem; padding: 0.75rem; background: #FEF3C7; border-radius: 12px; font-size: 0.9rem;">
+            <i class="fas fa-shield-alt" style="color: #F59E0B;"></i>
+            <strong>Secure Payment:</strong> All payments are processed securely through Razorpay
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="/js/payments.js"></script>
