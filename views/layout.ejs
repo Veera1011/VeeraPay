@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
 </head>
 
 <body>
@@ -62,6 +63,9 @@
                 <%= user.email %>
               </span>
             </div>
+            <button id="showQrBtn" class="btn-icon" title="Show My QR Code" style="background: none; border: none; color: white; cursor: pointer; margin-left: auto;">
+              <i class="fas fa-qrcode"></i>
+            </button>
           </div>
           <a href="#" id="logoutBtn" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
           <% } %>
@@ -78,6 +82,17 @@
         <%- body %>
       </div>
     </main>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+    <div class="modal-content" style="background-color: #fefefe; margin: 15% auto; padding: 20px; border: 1px solid #888; width: 300px; text-align: center; border-radius: 12px;">
+      <span class="close-qr" style="color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+      <h2>My QR Code</h2>
+      <p style="margin-bottom: 1rem;">Scan to pay me</p>
+      <canvas id="qrCanvas"></canvas>
+      <p id="qrText" style="margin-top: 1rem; font-size: 0.8rem; color: #666;"></p>
+    </div>
   </div>
 
   <script src="/js/main.js"></script>
@@ -100,6 +115,44 @@
         }
       });
     }
+
+    // QR Code functionality
+    const showQrBtn = document.getElementById('showQrBtn');
+    const qrModal = document.getElementById('qrModal');
+    const closeQr = document.getElementsByClassName('close-qr')[0];
+    const qrCanvas = document.getElementById('qrCanvas');
+    const qrText = document.getElementById('qrText');
+
+    if (showQrBtn) {
+      showQrBtn.addEventListener('click', () => {
+        qrModal.style.display = 'block';
+
+        // Use user data passed from server if available
+        <% if (typeof user !== 'undefined' && user) { %>
+          const upiId = '<%= user.email %>'.replace('@', '.').replace('.', '') + '@veerapay'; // Fake UPI ID
+          const userName = '<%= user.name %>';
+          const qrData = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(userName)}&cu=INR`;
+
+          QRCode.toCanvas(qrCanvas, qrData, function (error) {
+            if (error) console.error(error);
+            console.log('QR code generated!');
+            qrText.textContent = `UPI ID: ${upiId}`;
+          });
+        <% } %>
+      });
+    }
+
+    if (closeQr) {
+      closeQr.addEventListener('click', () => {
+        qrModal.style.display = 'none';
+      });
+    }
+
+    window.addEventListener('click', (event) => {
+      if (event.target == qrModal) {
+        qrModal.style.display = 'none';
+      }
+    });
   </script>
 </body>
 
